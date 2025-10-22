@@ -1,0 +1,12 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  FamousWolf\TcaAttribute\:
+    resource: '../Classes/*'
+
+  FamousWolf\TcaAttribute\Tca\TcaRegistry:
+    arguments:
+      $tcaTables: !tagged_locator { tag: 'tx_tcaattribute.table' }
